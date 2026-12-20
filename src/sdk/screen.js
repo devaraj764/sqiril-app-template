@@ -1,7 +1,7 @@
 // The link between an app's screen (web files in a sandboxed frame inside Sqiril's window) and the app's own tools. Runs in the browser, in the frame:
 // it imports nothing from Node. Use it from the screen's own script:
 //
-//   import { connect } from '@sqiril/app-sdk/screen';
+//   import { connect } from './sdk/screen.js';   // (the path to this file from your screen's script)
 //   const sqiril = await connect();                       // { opens, tools, dark, call, callJson }
 //   const rows = await sqiril.callJson('sheet_read', { path, range: 'A1:D20' });
 //
