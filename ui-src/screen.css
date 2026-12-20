@@ -1,0 +1,8 @@
+/* The screen runs in a sandboxed frame inside Sqiril's window: no network, no sign-in, only its own files. Keep it plain; Sqiril tells it whether the window is dark. */
+:root { color-scheme: light dark; font: 14px/1.5 system-ui, sans-serif; }
+body { margin: 0; padding: 20px 24px; }
+h1 { margin: 0 0 12px; font-size: 18px; }
+.note { color: GrayText; }
+ul { list-style: none; margin: 0; padding: 0; }
+li { padding: 8px 12px; border: 1px solid color-mix(in srgb, CanvasText 15%, transparent); border-radius: 8px; margin-bottom: 8px; }
+li small { color: GrayText; margin-left: 8px; }

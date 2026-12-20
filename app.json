@@ -1,0 +1,59 @@
+{
+  "id": "my-app",
+  "name": "My app",
+  "version": "0.1.0",
+  "description": "One sentence for the Apps page: what this app does for the person.",
+  "about": "A few sentences for the app's page: what the Copilot can do with it, which files it opens and what it never does.",
+  "author": "You",
+  "homepage": "https://github.com/you/my-app",
+  "license": "MIT",
+  "icon": "icon.svg",
+  "minSqirilVersion": "0.1.0-beta.4",
+  "run": {
+    "command": "node",
+    "args": [
+      "src/server.js"
+    ]
+  },
+  "folders": true,
+  "screen": {
+    "dir": "ui",
+    "entry": "index.html",
+    "opens": [
+      ".txt",
+      ".md"
+    ]
+  },
+  "tools": [
+    {
+      "name": "text_files",
+      "does": "List the text files (.txt, .md) in the folders you allowed, newest first",
+      "changes": false
+    },
+    {
+      "name": "text_stats",
+      "does": "Count the words and lines of a text file",
+      "changes": false
+    },
+    {
+      "name": "text_replace",
+      "does": "Replace a piece of text in a file, keeping the old version so you can undo it",
+      "changes": true
+    },
+    {
+      "name": "text_changes",
+      "does": "List the Copilot's changes to your text files that you have not kept or undone",
+      "changes": false
+    },
+    {
+      "name": "text_undo",
+      "does": "Undo the Copilot's last changes to a text file",
+      "changes": true
+    },
+    {
+      "name": "text_keep",
+      "does": "Keep the Copilot's changes (they can no longer be undone)",
+      "changes": true
+    }
+  ]
+}
