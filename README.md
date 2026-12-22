@@ -36,6 +36,16 @@ Then in Sqiril: **Apps → Install from a folder →** choose `dist/`.
 4. **A screen only asks its own app.** It runs in a sandboxed frame and reaches its tools through `connect()`; it never reads or writes a file itself.
 5. **Small.** A downloaded app is at most 5 MB zipped, 20 MB unpacked and 300 files (40 MB and 1,500 files if it has a screen).
 
+## Making an app the Copilot can drive
+
+The Copilot works best with an app when it does not have to guess. The Sheets, Docs, Slides and PDF apps follow these habits; copy them.
+
+- **Tools for looking, then for changing.** A read tool that is cheap (an outline or a find), a read tool for the whole thing, and one apply tool that takes a list of small operations. Say in each description what a number means (a slide from 1, a paragraph as `doc_read` numbers it) and what comes back when something is wrong: a plain sentence, never a guess. A change that does not apply is reported in the result, not hidden.
+- **Do not make the Copilot use a terminal.** If it can read, find, change and export through your tools, it has no reason to open a file with another program, and the change stays undoable.
+- **Steady identifiers on the screen.** Give every control a `data-testid` named `<app>-<thing>` (`docs-bold`, `slides-slide-3`, `pdf-page-2`) and a visible label or `aria-label`, so a script or the Copilot can find it the same way every time. Controls built in code get one too, with the item's number or id in it.
+- **Tell the window which file is open.** Call `sqiril.setFile(path)` when the screen opens a file and `sqiril.setFile(null)` when it goes back to the list. Sqiril puts the file in the window's address (`/open/<app>?file=…`), so a reload comes back to it. When the window opens with a file, `sqiril.file` has it.
+- **One look.** The apps share colours, a font (Geist, falling back to the system one), 8-pixel corners and a visible focus ring; `ui-src/screen.css` here has the starting values.
+
 ## Publishing
 
 Push a tag that matches `version` in `app.json` (`git tag v0.1.0 && git push --tags`). The release workflow builds and tests the app, records where the zip came from (a build attestation anyone can check), publishes the release and sends it to the Sqiril apps list. The apps list accepts it only from the repo named in `app.json`'s `homepage`, using GitHub's signed token, so there is no secret to store. Maker sign-in on the site decides which repos may publish.
